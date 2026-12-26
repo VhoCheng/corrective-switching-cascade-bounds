@@ -3,13 +3,13 @@
 <p align="center">
   <a href="../README.md"><strong>🏠&nbsp;Overview</strong></a> &emsp;
   <a href="figures.md"><strong>📊&nbsp;11&nbsp;figures</strong></a> &emsp;
-  <a href="../data/README.md"><strong>🗂️&nbsp;Data&nbsp;guide</strong></a> &emsp;
+  <a href="../data/README.md"><strong>🗂️&nbsp;Data</strong></a> &emsp;
   <a href="../examples/README.md"><strong>⚡&nbsp;IEEE&nbsp;57&nbsp;replay</strong></a>
 </p>
 
 Run the commands from the repository root. The archive checks and threshold changes use only the Python 3.9+ standard library. The simulation and plotting examples were tested with Python 3.12.
 
-| Task | Computation | Input |
+| Task | Computation | Resources |
 |---|---|---|
 | [Check results](#check-the-archived-results) | Recalculate summaries from archived records | [Data tables](../data/README.md) |
 | [Change the allowance](#change-the-allowance) | Apply another threshold to stored bounds | [Setting bounds](../data/setting_bounds.csv) |
@@ -65,11 +65,21 @@ This replay checks one common setting. The full-domain conclusion comes from the
 
 ## Redraw the figures
 
+Install the [plotting dependencies](../requirements.txt) and run the script from the repository root.
+
 ```bash
 python3 -m pip install -r requirements.txt
 python3 scripts/plot_results.py
 ```
 
-The [plotting script](../scripts/plot_results.py) uses the packages in [requirements.txt](../requirements.txt) to read seven CSV files and redraw three figures. It writes PDF and PNG versions of `work_and_bounds`, `shared_settings` and `matched_review_times` in `generated/`. Use `--output my_plots` to select another folder. The script checks legend placement before saving. Font metrics and file encodings can vary across Matplotlib versions.
+The [plotting script](../scripts/plot_results.py) reads seven CSV files and writes PDF and PNG versions of `work_and_bounds`, `shared_settings` and `matched_review_times` in `generated/`. Use `--output my_plots` to select another folder. The script checks legend placement before saving. Font metrics and file encodings can vary across Matplotlib versions.
 
 The plots use archived timings. The time to run these scripts has no bearing on the original comparison of simulation methods.
+
+<p align="center"><img src="../assets/switch.svg" width="100%" alt=""></p>
+
+<p align="center">
+  <a href="../README.md">Study overview</a> &emsp;
+  <a href="../README.md#quick-start">Quick start</a> &emsp;
+  <a href="../README.md#contact">✉️&nbsp;Contact</a>
+</p>

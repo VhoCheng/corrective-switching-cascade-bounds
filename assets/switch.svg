@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 32" width="1200" height="32">
+<defs>
+  <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="1200" y2="20"><stop stop-color="#528add" stop-opacity="0"/><stop offset=".47" stop-color="#4388d1"/><stop offset=".53" stop-color="#24a697"/><stop offset="1" stop-color="#24a697" stop-opacity="0"/></linearGradient>
+</defs>
+<g fill="none" stroke-linecap="round">
+<path d="M0 20H579M621 20h579" stroke="url(#fade)" stroke-width="1.6"/>
+<g stroke-width="3.5"><circle cx="584" cy="20" r="5" stroke="#4289ca"/><path d="M589 17L612 5" stroke="#2897b7"/><circle cx="616" cy="20" r="5" stroke="#1da795"/></g>
+</g></svg>

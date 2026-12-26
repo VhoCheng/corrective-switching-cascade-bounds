@@ -3,7 +3,7 @@
 <p align="center">
   <a href="../README.md"><strong>🏠&nbsp;Overview</strong></a> &emsp;
   <a href="../docs/figures.md"><strong>📊&nbsp;11&nbsp;figures</strong></a> &emsp;
-  <a href="../data/README.md"><strong>🗂️&nbsp;Data&nbsp;guide</strong></a> &emsp;
+  <a href="../data/README.md"><strong>🗂️&nbsp;Data</strong></a> &emsp;
   <a href="../docs/reproduce.md"><strong>🔬&nbsp;Reproduce</strong></a>
 </p>
 
@@ -42,4 +42,10 @@ The supplied relay setting lies inside a region attaining the archived maximum f
 
 The branch topology and coefficients derive from PYPOWER 5.1.19 `case57`, based on the University of Washington IEEE 57-bus test case (`ieee57cdf.txt`). The [upstream license](upstream/PYPOWER/LICENSE) and [credits](upstream/PYPOWER/AUTHORS) accompany the case. The frozen operating point and relay assumptions belong to this study.
 
-[Back to the study](../README.md) · [Reproduction guide](../docs/reproduce.md)
+<p align="center"><img src="../assets/switch.svg" width="100%" alt=""></p>
+
+<p align="center">
+  <a href="../README.md">Study overview</a> &emsp;
+  <a href="../README.md#quick-start">Quick start</a> &emsp;
+  <a href="../README.md#contact">✉️&nbsp;Contact</a>
+</p>

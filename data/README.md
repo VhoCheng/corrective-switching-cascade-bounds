@@ -77,3 +77,11 @@ For each confirmation pair at 50 MW, compute the median of `end - time` across r
 | [action_crosscheck.csv](action_crosscheck.csv) | DC full-domain and grid maxima with bounds on the AC grid maximum. The final fields refer to a setting attaining the largest AC lower bound. |
 
 The AC experiment changes both the flow equations and the controls within each island. An unresolved interval cannot establish compliance. The grid comparison covers the sampled settings only.
+
+<p align="center"><img src="../assets/switch.svg" width="100%" alt=""></p>
+
+<p align="center">
+  <a href="../README.md">Study overview</a> &emsp;
+  <a href="../README.md#quick-start">Quick start</a> &emsp;
+  <a href="../README.md#contact">✉️&nbsp;Contact</a>
+</p>

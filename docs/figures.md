@@ -2,12 +2,14 @@
 
 <p align="center">
   <a href="../README.md"><strong>🏠&nbsp;Overview</strong></a> &emsp;
-  <a href="../data/README.md"><strong>🗂️&nbsp;Data&nbsp;guide</strong></a> &emsp;
+  <a href="../data/README.md"><strong>🗂️&nbsp;Data</strong></a> &emsp;
   <a href="../examples/README.md"><strong>⚡&nbsp;IEEE&nbsp;57&nbsp;replay</strong></a> &emsp;
   <a href="reproduce.md"><strong>🔬&nbsp;Reproduce</strong></a>
 </p>
 
-**Jump to figure** &nbsp; [1](#fig-1-corrective-switching-assessment) · [2](#fig-2-identical-surviving-networks) · [3](#fig-3-island-supply-bounds) · [4](#fig-4-shared-protection-settings) · [5](#fig-5-sensitivity-to-the-allowance) · [6](#fig-6-a-change-in-operating-state) · [7](#fig-7-confirmation-on-new-operating-states) · [8](#fig-8-sampling-budget) · [9](#fig-9-equal-computing-budgets) · [10](#fig-10-relay-groups-and-action-selection) · [11](#fig-11-ac-replay-with-redispatch)
+## Figure index
+
+[1](#fig-1-corrective-switching-assessment) · [2](#fig-2-identical-surviving-networks) · [3](#fig-3-island-supply-bounds) · [4](#fig-4-shared-protection-settings) · [5](#fig-5-sensitivity-to-the-allowance) · [6](#fig-6-a-change-in-operating-state) · [7](#fig-7-confirmation-on-new-operating-states) · [8](#fig-8-sampling-budget) · [9](#fig-9-equal-computing-budgets) · [10](#fig-10-relay-groups-and-action-selection) · [11](#fig-11-ac-replay-with-redispatch)
 
 Fig. 1 outlines the method. Figs. 2–11 show simulations in manuscript order. Each figure links to the underlying records or related inputs available here. The [plotting script](../scripts/plot_results.py) redraws Figs. 3, 4 and 9 from CSV files.
 
@@ -17,7 +19,7 @@ Fig. 1 outlines the method. Figs. 2–11 show simulations in manuscript order. E
 
 A DC loading check and an AC power flow check determine candidate eligibility at the current operating point. The DC cascade model supplies the bounds used for screening. Independent AC tests examine model sensitivity.
 
-[Eligibility checks](../data/candidate_limits.csv) · [Actions and references](../data/action_map.csv)
+[Eligibility checks](../data/candidate_limits.csv) · [Actions and references](../data/action_map.csv) &nbsp; · &nbsp; [↑ Index](#figure-index)
 
 ## Fig. 2. Identical surviving networks
 
@@ -25,7 +27,7 @@ A DC loading check and an AC power flow check determine candidate eligibility at
 
 In the memoryless model, identical residual networks under common inputs have identical continuation losses. Panel a counts matches followed by further trips. Panel b shows the reduction in expansions.
 
-[IEEE 118 records](../data/matched-states.csv)
+[IEEE 118 records](../data/matched-states.csv) &nbsp; · &nbsp; [↑ Index](#figure-index)
 
 ## Fig. 3. Island supply bounds
 
@@ -33,7 +35,7 @@ In the memoryless model, identical residual networks under common inputs have id
 
 Panel a holds the expansion budget fixed to isolate the effect of island supply constraints. Panel b compares stopping at classification with continuing to completion.
 
-[Fixed budgets](../data/factorial_summary.csv) · [Timing by state](../data/timing_states.csv)
+[Fixed budgets](../data/factorial_summary.csv) · [Timing by state](../data/timing_states.csv) &nbsp; · &nbsp; [↑ Index](#figure-index)
 
 ## Fig. 4. Shared protection settings
 
@@ -41,7 +43,7 @@ Panel a holds the expansion budget fixed to isolate the effect of island supply 
 
 Panel a changes how relay settings are shared across contingencies. Panel b compares the seven loss differences at a common maximizer with the maximum for each contingency individually.
 
-[Setting bounds](../data/setting_bounds.csv) · [Line 32 records](../data/ieee57-line3.csv) · [Run this example](../examples/README.md)
+[Setting bounds](../data/setting_bounds.csv) · [Line 32 records](../data/ieee57-line3.csv) · [Run this example](../examples/README.md) &nbsp; · &nbsp; [↑ Index](#figure-index)
 
 ## Fig. 5. Sensitivity to the allowance
 
@@ -49,7 +51,7 @@ Panel a changes how relay settings are shared across contingencies. Panel b comp
 
 The three panels vary contingency weights. Each curve counts alternatives whose corresponding upper bound satisfies the screening criterion.
 
-[Three weighting profiles](../data/setting_bounds.csv) · [Change the allowance](../scripts/screen.py)
+[Three weighting profiles](../data/setting_bounds.csv) · [Change the allowance](reproduce.md#change-the-allowance) &nbsp; · &nbsp; [↑ Index](#figure-index)
 
 ## Fig. 6. A change in operating state
 
@@ -57,7 +59,7 @@ The three panels vary contingency weights. Each curve counts alternatives whose 
 
 Panels a and b show the original 56 comparisons. Panel c compares the initial state with a 2% reduction in injections. Panel d uses state 8508, a different operating point from Fig. 4.
 
-[Timing](../data/initial_times.csv) · [Injection changes](../data/initial_changes.csv) · [Contingency example](../data/injection_example.json)
+[Timing](../data/initial_times.csv) · [Injection changes](../data/initial_changes.csv) · [Contingency example](../data/injection_example.json) &nbsp; · &nbsp; [↑ Index](#figure-index)
 
 ## Fig. 7. Confirmation on new operating states
 
@@ -65,7 +67,7 @@ Panels a and b show the original 56 comparisons. Panel c compares the initial st
 
 Panel a compares the timing of three stopping rules. Panel b counts the known violations detected by a particular scrambled Sobol design at three budgets.
 
-[Three repeats per pair](../data/confirmation_times.csv) · [Sampling counts](../data/confirmation_sampling.csv)
+[Three repeats per pair](../data/confirmation_times.csv) · [Sampling counts](../data/confirmation_sampling.csv) &nbsp; · &nbsp; [↑ Index](#figure-index)
 
 ## Fig. 8. Sampling budget
 
@@ -73,7 +75,7 @@ Panel a compares the timing of three stopping rules. Panel b counts the known vi
 
 Each method searches for a setting that violates the allowance. The dashed line marks the 31 full-domain violations. The randomized designs show medians and ranges.
 
-[Repeated designs](../data/sampling_summary.csv)
+[Repeated designs](../data/sampling_summary.csv) &nbsp; · &nbsp; [↑ Index](#figure-index)
 
 ## Fig. 9. Equal computing budgets
 
@@ -81,7 +83,7 @@ Each method searches for a setting that violates the allowance. The dashed line 
 
 Panels a and b compare exclusions and clearances in the first trial. Panel c compares the time to exclude each adverse alternative in the repeat trial.
 
-[First trial](../data/receipt_times.csv) · [Repeat trial](../data/arrival_medians.csv) · [Deadline totals](../data/alternative_summary.csv)
+[First trial](../data/receipt_times.csv) · [Repeat trial](../data/arrival_medians.csv) · [Deadline totals](../data/alternative_summary.csv) &nbsp; · &nbsp; [↑ Index](#figure-index)
 
 ## Fig. 10. Relay groups and action selection
 
@@ -89,7 +91,7 @@ Panels a and b compare exclusions and clearances in the first trial. Panel c com
 
 Panel a varies the two-group pickup range. Panel b contrasts full-domain two-group results with observed four-group values. The four-group search establishes lower bounds on the maximum. Panel c evaluates grid-selected actions over the full two-group domain.
 
-[Relay groups](../data/relay_groups.csv) · [Local checks](../data/neighbors.csv) · [Regret](../data/rankings.csv)
+[Relay groups](../data/relay_groups.csv) · [Local checks](../data/neighbors.csv) · [Regret](../data/rankings.csv) &nbsp; · &nbsp; [↑ Index](#figure-index)
 
 ## Fig. 11. AC replay with redispatch
 
@@ -97,6 +99,12 @@ Panel a varies the two-group pickup range. Panel b contrasts full-domain two-gro
 
 Panel a shows the effect of redispatch on unresolved supply. Panel b reports the interval for each comparison on the tested grid. A violation at a tested setting establishes a violation under the revised model. Clearance over the full setting range requires additional evidence.
 
-[Supply by outage](../data/ac_outages.csv) · [48 comparisons × 25 settings](../data/paired_settings.csv) · [Cross-check](../data/action_crosscheck.csv)
+[Supply by outage](../data/ac_outages.csv) · [48 comparisons × 25 settings](../data/paired_settings.csv) · [Cross-check](../data/action_crosscheck.csv) &nbsp; · &nbsp; [↑ Index](#figure-index)
 
-[Return to study overview](../README.md)
+<p align="center"><img src="../assets/switch.svg" width="100%" alt=""></p>
+
+<p align="center">
+  <a href="../README.md">Study overview</a> &emsp;
+  <a href="../README.md#quick-start">Quick start</a> &emsp;
+  <a href="../README.md#contact">✉️&nbsp;Contact</a>
+</p>
