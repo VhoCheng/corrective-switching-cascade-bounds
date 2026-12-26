@@ -1,0 +1,17 @@
+{
+  "record_unit": "state, action and subsequent line outage",
+  "multiplier": 1,
+  "states": 22,
+  "state_actions": 70,
+  "observations": 420,
+  "median_set_jaccard": 0.8,
+  "compared": 395,
+  "both_nonempty": 395,
+  "both_empty": 0,
+  "same": 31,
+  "voltage_flag": 315,
+  "reactive_flag": 370,
+  "inside_limits": 21,
+  "same_inside_limits": 1,
+  "islanded": 25
+}

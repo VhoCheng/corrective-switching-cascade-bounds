@@ -1,0 +1,95 @@
+# Figures and supporting records
+
+[Study overview](../README.md) · [Data guide](../data/README.md) · [Reproduction guide](reproduce.md)
+
+The images below are PNG exports of the manuscript figures in their original order. Fig. 1 is a schematic. Figs. 2–11 report simulations. The [plotting script](../scripts/plot_results.py) recreates Figs. 3, 4 and 9.
+
+## Fig. 1 · Corrective switching assessment
+
+![Candidate eligibility checks, paired overload propagation and the screening decision](../figures/switching_framework.png)
+
+AC feasibility is checked at the current operating point. The DC cascade model supplies the bounds used for screening. Independent AC tests examine model sensitivity.
+
+[Eligibility checks](../data/candidate_limits.csv) · [Actions and references](../data/action_map.csv)
+
+## Fig. 2 · Identical surviving networks
+
+![Matches with and without later trips and reductions in cascade expansions on IEEE 118](../figures/equal_state_stops.png)
+
+In the memoryless model, identical residual networks under common inputs have identical continuation losses. Panel a counts matches followed by further trips. Panel b shows the reduction in expansions.
+
+[IEEE 118 records](../data/matched-states.csv)
+
+## Fig. 3 · Island supply bounds
+
+![Median interval width as effort increases and computation saved at classification](../figures/work_and_bounds.png)
+
+Panel a holds the expansion budget fixed to isolate the effect of island supply constraints. Panel b compares stopping at classification with continuing to completion.
+
+[Fixed budgets](../data/factorial_summary.csv) · [Timing by state](../data/timing_states.csv)
+
+## Fig. 4 · Shared protection settings
+
+![Three upper bounds for 104 alternatives and the seven loss differences in state 8501](../figures/shared_settings.png)
+
+Panel a changes how relay settings are shared across contingencies. Panel b compares the seven loss differences at a common maximizer with the maximum for each contingency individually.
+
+[Setting bounds](../data/setting_bounds.csv) · [Line 32 records](../data/ieee57-line3.csv) · [Run this example](../examples/README.md)
+
+## Fig. 5 · Sensitivity to the allowance
+
+![Cumulative clearances under equal weights, half weight on continued operation and three upweighted outages](../figures/allowance_sensitivity.png)
+
+The three panels vary contingency weights. Each curve counts alternatives whose corresponding upper bound satisfies the screening criterion.
+
+[Three weighting profiles](../data/setting_bounds.csv) · [Change the allowance](../scripts/screen.py)
+
+## Fig. 6 · A change in operating state
+
+![Decision times, lead times, a change in injections and loss differences by contingency](../figures/decision_window.png)
+
+Panels a and b show the original 56 comparisons. Panel c compares the initial state with a 2% reduction in injections. Panel d uses state 8508, a different operating point from Fig. 4.
+
+[Timing](../data/initial_times.csv) · [Injection changes](../data/initial_changes.csv) · [Contingency example](../data/injection_example.json)
+
+## Fig. 7 · Confirmation on new operating states
+
+![Cumulative classifications on the confirmation cohort and violations found by Sobol sampling](../figures/confirmation.png)
+
+Panel a compares the timing of three stopping rules. Panel b counts the known violations detected by a particular scrambled Sobol design at three budgets.
+
+[Three repeats per pair](../data/confirmation_times.csv) · [Sampling counts](../data/confirmation_sampling.csv)
+
+## Fig. 8 · Sampling budget
+
+![Violations found by Sobol, uniform random and midpoint grid sampling with 16 to 1024 settings](../figures/sampling_repeat.png)
+
+Each method searches for a setting that violates the allowance. The dashed line marks the 31 full-domain violations. The randomized designs show medians and ranges.
+
+[Repeated designs](../data/sampling_summary.csv)
+
+## Fig. 9 · Equal computing budgets
+
+![Counts of exclusions and clearances over time and per-alternative comparison in the repeat trial](../figures/matched_review_times.png)
+
+Panels a and b compare exclusions and clearances in the first trial. Panel c compares the time to exclude each adverse alternative in the repeat trial.
+
+[First trial](../data/receipt_times.csv) · [Repeat trial](../data/arrival_medians.csv) · [Deadline totals](../data/alternative_summary.csv)
+
+## Fig. 10 · Relay groups and action selection
+
+![Effect of the setting range, an expanded four-group search and regret after grid-based selection](../figures/scope_controls.png)
+
+Panel a varies the two-group pickup range. Panel b contrasts full-domain two-group results with observed four-group values. The four-group search establishes lower bounds on the maximum. Panel c evaluates grid-selected actions over the full two-group domain.
+
+[Relay groups](../data/relay_groups.csv) · [Local checks](../data/neighbors.csv) · [Regret](../data/rankings.csv)
+
+## Fig. 11 · AC replay with redispatch
+
+![Share of unresolved supply by outage and bounds on the grid maximum for 48 alternatives](../figures/ac_response.png)
+
+Panel a shows the effect of redispatch on unresolved supply. Panel b reports the interval for each comparison on the tested grid. A grid violation suffices for exclusion under the revised model. A finite grid cannot establish full-domain clearance.
+
+[Supply by outage](../data/ac_outages.csv) · [Paired grid](../data/paired_settings.csv) · [Cross-check](../data/action_crosscheck.csv)
+
+[Return to study overview](../README.md)
