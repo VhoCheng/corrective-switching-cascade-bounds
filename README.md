@@ -1,84 +1,88 @@
-# Bounding Cascading Failure Risk for Corrective Transmission Switching Under Uncertain Relay Settings
+<h1 align="center">Bounding Cascading Failure Risk for Corrective Transmission Switching Under Uncertain Relay Settings</h1>
 
-**Weihao Cheng · Haicheng Tu · Yongxiang Xia · Xuetao Yang**  
-Hangzhou Dianzi University & China Electric Power Research Institute
+<p align="center">
+  <strong>Weihao Cheng · Haicheng Tu · Yongxiang Xia · Xuetao Yang</strong><br>
+  Hangzhou Dianzi University &amp; China Electric Power Research Institute
+</p>
 
-[All 11 figures](docs/figures.md) · [Data guide](data/README.md) · [IEEE 57 replay](examples/README.md) · [Reproduction guide](docs/reproduce.md)
+<p align="center">
+  <a href="docs/figures.md"><strong>📊&nbsp;11&nbsp;figures</strong></a> &emsp;
+  <a href="data/README.md"><strong>🗂️&nbsp;Data&nbsp;guide</strong></a> &emsp;
+  <a href="examples/README.md"><strong>⚡&nbsp;IEEE&nbsp;57&nbsp;replay</strong></a> &emsp;
+  <a href="docs/reproduce.md"><strong>🔬&nbsp;Reproduce</strong></a>
+</p>
 
-Two switching actions can both satisfy operating limits after a line outage and still leave different amounts of load unserved if the outage propagates. This study compares each alternative with a fixed reference action under the **same subsequent outages and relay settings**. The comparison can stop once the bounds on additional unserved load settle the decision.
+Two switching actions can satisfy the same operating limits after a line outage yet leave different amounts of load unserved as a cascade develops. We compare each alternative with a reference action under the **same contingencies and relay settings**. Bounds on additional unserved load can determine whether the alternative meets the risk allowance before all simulated cascades finish.
 
-![Three stages from post-outage feasibility to paired DC cascades and a bound-based screening decision](figures/switching_framework.png)
+![A loading and feasibility check admits switching actions. Paired cascades bound additional unserved load and classify each alternative as excluded, cleared or pending.](figures/switching_framework.png)
 
-*Fig. 1. The AC check screens candidate topologies. Paired DC simulations bound the loss difference. A separate AC replay tests sensitivity to the model.*
+*Fig. 1. Screening workflow.* A DC loading check and an AC power flow check determine eligibility. The DC overload model supplies the screening bounds. A separate AC replay tests model sensitivity.
 
-## Run the line 32 example
+## Quick start
 
-On the IEEE 57-bus system, line 3 is out of service. In operating state `8501`, the alternative keeps line 32 in service and the reference opens it. Run these commands from the repository root with Python 3.9 or later. Both use only the standard library.
+Run these commands from the repository root with Python 3.9 or later. Both use only the standard library.
 
 ```bash
 python3 review_example.py
-python3 scripts/screen.py --state 8501 --allowance 50
+python3 scripts/check_results.py
 ```
 
-The [seven contingency records](data/ieee57-line3.csv) give a mean difference of **48.57 MW** at a common maximizing setting. Taking each contingency's maximum separately gives **148.55 MW**. The latter combines different relay configurations and cannot establish a violation of the 50 MW allowance.
+The [first script](review_example.py) averages the seven contingency values in [Fig. 4b](docs/figures.md#fig-4-shared-protection-settings). It returns **48.57 MW** at the shared setting and **148.55 MW** for the mean of the separate maxima. The [second](scripts/check_results.py) checks the archived bounds, timings and AC grid summaries. Its last line should read `All listed checks passed.`
 
-To recompute the seven pairs of cascades from the [network input](examples/ieee57.json), install NumPy and run the replay. The trace reports each round of line trips and the corresponding loss bounds.
-
-```bash
-python3 -m pip install numpy
-python3 examples/replay_ieee57.py --trace
-```
+| To explore | Start here |
+|---|---|
+| Change the 50 MW allowance | [Screen archived alternatives](docs/reproduce.md#change-the-allowance) |
+| Follow line trips and bounds round by round | [Replay seven pairs of IEEE 57 cascades](examples/README.md) |
+| Generate Figs. 3, 4 and 9 from CSV files | [Redraw the figures](docs/reproduce.md#redraw-the-figures) |
 
 ## Screening results
 
-### Bounds from incomplete cascades
+### Island supply bounds
 
-Once two islands separate, further overload trips cannot restore a transfer path between them. With a fixed budget of 1,024 expansions per comparison, island supply bounds identified 11 violations. Using only completed or equivalent trajectories identified none.
+Further line trips cannot reconnect separated islands. The generation and demand remaining in each island therefore constrain the final loss even while the cascade is incomplete. At 1,024 expansions per comparison, these constraints identified **11 violations among 104 alternatives**. Using only resolved regions identified none.
 
-![Interval width versus simulation effort and the reduction in work when a decision is reached](figures/work_and_bounds.png)
+![Interval widths at different simulation budgets and reductions in time and expansions when stopping at classification](figures/work_and_bounds.png)
 
-*Fig. 3. Island supply constraints and stopping at classification.* [Fixed-effort results](data/factorial_summary.csv) · [Timing by state](data/timing_states.csv)
+*Fig. 3. Bounds and stopping effort.* [Fixed budgets](data/factorial_summary.csv) · [Timing by state](data/timing_states.csv)
 
-### A common protection configuration
+### Shared relay settings
 
-An alternative clears the screen when its worst contingency-weighted increase in unserved load stays within the allowance. For the 104 IEEE 57 comparisons with equal weights, the number of clearances depended on which contingencies shared a setting.
+For the IEEE 57-bus example in Fig. 4b, line 3 is out of service. The alternative retains line 32 and the reference opens it. A positive difference means that retaining the line leaves more load unserved.
 
-| Protection settings across contingencies | Clearances at 50 MW |
-|---|---:|
-| One configuration for all contingencies | 36 |
-| One configuration for each of two groups | 7 |
-| A separate configuration for each contingency | 0 |
+The [seven contingency records](data/ieee57-line3.csv) show why the order of calculation matters. For the outage of line 17, the difference is **0 MW** at the setting that maximizes the weighted mean, but it reaches **311.37 MW** when that outage is considered alone. Separate maxima can combine incompatible settings.
 
-![Clearances under three choices of shared settings and the seven contributions to the line 32 example](figures/shared_settings.png)
+| Relay settings across contingencies | Upper bound for line 32 | Alternatives cleared at 50 MW |
+|---|---:|---:|
+| One shared configuration | 48.57 MW | 36 of 104 |
+| Two groups, one setting per group | 72.11 MW | 7 of 104 |
+| One configuration per contingency | 148.55 MW | 0 of 104 |
 
-*Fig. 4. The highlighted comparison is the line 32 example above.* [Results for all three weighting schemes](data/setting_bounds.csv)
+All contingencies have equal weight here. Only the shared calculation establishes that retaining line 32 meets the allowance. The two larger upper bounds leave that comparison unresolved.
 
-### When early stopping helps
+![Clearances for three ways of sharing relay settings and the seven contingency differences for line 32](figures/shared_settings.png)
 
-All 31 violations in the confirmation cohort were identified before the corresponding paired calculation finished. The median lead was **1.77 s** relative to completion of that same pair. All 17 clearances required completion.
+*Fig. 4. Common and separate relay settings.* [All weighting profiles](data/setting_bounds.csv) · [Replay Fig. 4b](examples/README.md)
 
-The fastest method depended on the objective. In the first trial, adaptive sampling found 23 violations in the first second and the paired method found 11. By three seconds, the paired method had identified 30 violations and 12 clearances. In the repeat trial, reusing the full reference response classified all 48 alternatives within three seconds.
+### Early exclusion and elapsed time
 
-![Exclusions and clearances by elapsed time, with paired and full-domain exclusion times for individual alternatives](figures/matched_review_times.png)
+In the [48 confirmation comparisons](data/confirmation_times.csv), the bounds identified all 31 violations before the corresponding paired simulation finished. The median lead of **1.77 s** measures time relative to completion of that same pair. All 17 clearances required completion.
 
-*Fig. 9. Decisions under equal computing budgets.* [Deadline counts](data/alternative_summary.csv) · [Confirmation times](data/confirmation_times.csv)
+Adaptive sampling found more violations in the first second of both trials. At three seconds the counts favored paired simulation in both trials, with 30 violations detected by pairing and 27 by adaptive sampling. In the repeat trial, computing the full response once for each reference and reusing it across alternatives classified all 48 within three seconds.
 
-### Sensitivity to AC power flow and island controls
+![Cumulative exclusions and clearances in the first trial and exclusion times for individual alternatives in the repeat trial](figures/matched_review_times.png)
 
-The screening bounds apply to the stated DC overload model. In a separate AC replay with redispatch, the 25 sampled configurations established 12 violations and left 36 comparisons unresolved. Among the 17 DC clearances, 4 exceeded the allowance and 13 remained unresolved. Both the power flow equations and the island controls changed in this check.
+*Fig. 9. Screening under equal time budgets.* [Deadline counts](data/alternative_summary.csv) · [Repeat trial](data/arrival_medians.csv)
 
-![Unresolved supply by outage and AC intervals for all 48 confirmation comparisons](figures/ac_response.png)
+### Sensitivity to the cascade model
 
-*Fig. 11. Sensitivity to island redispatch.* [Comparison records](data/action_crosscheck.csv) · [All 1,200 paired settings](data/paired_settings.csv)
+The AC replay with redispatch changed both the power flow equations and the controls within each island. Across 25 sampled relay configurations, it established 12 violations and left 36 comparisons unresolved. Of the 17 alternatives cleared under the DC model, four exceeded the allowance in the AC replay and 13 remained unresolved.
 
-## Reproduce the comparisons
+![Unresolved island supply by initiating outage and AC bounds for the 48 confirmation comparisons](figures/ac_response.png)
 
-```bash
-python3 scripts/check_results.py
-python3 -m pip install -r requirements.txt
-python3 scripts/plot_results.py
-```
+*Fig. 11. AC replay with redispatch.* [48 comparisons](data/action_crosscheck.csv) · [48 comparisons × 25 settings](data/paired_settings.csv)
 
-The checks read the archived records. The plotting script writes Figs. 3, 4 and 9 as PDF and PNG files under `generated/`. See the [reproduction guide](docs/reproduce.md) for expected results and the [figure gallery](docs/figures.md) for the remaining panels.
+## Scope of the release
 
-This release includes selected benchmark inputs, simulation records, a single-setting cascade replay and analysis scripts. The full relay-domain solver, AC optimization code and complete trajectory archives are outside this release. The test cases use synthetic operating conditions. The 50 MW allowance and relay ranges are study parameters.
+This repository provides selected benchmark inputs, archived simulation results, a single-setting cascade replay and analysis scripts. The full relay-domain solver, AC optimization code and complete trajectory archives are outside this release. The operating states are synthetic. The 50 MW allowance and relay ranges are study parameters.
+
+[Browse all 11 figures and their source records](docs/figures.md) · [Check the results locally](docs/reproduce.md)

@@ -1,15 +1,31 @@
-# Data guide
+<h1 align="center">Data guide</h1>
 
-[Study overview](../README.md) · [Figures](../docs/figures.md) · [Reproduction guide](../docs/reproduce.md)
+<p align="center">
+  <a href="../README.md"><strong>🏠&nbsp;Overview</strong></a> &emsp;
+  <a href="../docs/figures.md"><strong>📊&nbsp;11&nbsp;figures</strong></a> &emsp;
+  <a href="../examples/README.md"><strong>⚡&nbsp;IEEE&nbsp;57&nbsp;replay</strong></a> &emsp;
+  <a href="../docs/reproduce.md"><strong>🔬&nbsp;Reproduce</strong></a>
+</p>
 
-These are selected records from synthetic operating states on standard test systems. Most tables cover IEEE 57. The IEEE 118 results are in `matched-states.csv`. The network input for the [single-setting IEEE 57 replay](../examples/ieee57.json) is stored separately.
+The archive contains selected records from synthetic operating states. Most records concern IEEE 57. The [IEEE 118 checks](matched-states.csv) test whether matching the surviving networks allows the paired simulations to stop.
+
+## Find a result
+
+| Paper result | Start with | Check |
+|---|---|---|
+| [Fig. 3a](../docs/figures.md#fig-3-island-supply-bounds) · Island supply | [factorial_summary.csv](factorial_summary.csv) | Set `cap = 1024` and `setting = joint`. Compare `decisions` with and without island bounds. |
+| [Fig. 4b](../docs/figures.md#fig-4-shared-protection-settings) · Line 32 | [ieee57-line3.csv](ieee57-line3.csv) | Average each of the two MW columns over the seven rows. For the full-domain record, filter [setting_bounds.csv](setting_bounds.csv) to `seed = 8501`, `a = 0`, `profile = equal`. |
+| [Fig. 9](../docs/figures.md#fig-9-equal-computing-budgets) · Deadlines | [alternative_summary.csv](alternative_summary.csv) | Choose a trial and deadline. For each method, the excluded, cleared and pending counts sum to 48. |
+| [Fig. 11b](../docs/figures.md#fig-11-ac-replay-with-redispatch) · AC replay | [paired_settings.csv](paired_settings.csv) | For each comparison, maximize the lower and upper endpoints separately over the 25 settings. Compare with [action_crosscheck.csv](action_crosscheck.csv). |
+
+The [network input](../examples/ieee57.json) for the IEEE 57 replay is stored with the example.
 
 ## Units and identifiers
 
 - The original cohort has 56 comparisons in 24 operating states. The confirmation cohort has 48 in 22 states. Repeated runs of one comparison share the same inputs.
 - `seed` and `state` identify the operating point within a test system. In IEEE 57, join them with a local action index using [action_map.csv](action_map.csv). Index 0 retains the observed topology. An action such as `open_32` refers directly to a one-based branch number.
 - `a` denotes the alternative and `h` the fixed reference. Some timing files use `action` or `alternative` for a local index. In the AC tables those columns use action names. The opening lists in [scenario_overlap.csv](scenario_overlap.csv) are sorted by branch number, independently of local action indices. Contingency 0 means no further outage.
-- Loss is measured in MW. Each difference is the alternative's terminal unserved load minus the reference's. Positive values favor the reference. `H` is the maximum weighted difference over common relay configurations. `eta` is the allowance in MW. Relay multipliers are dimensionless. Timings are elapsed seconds unless a field specifies CPU time, counts or percentages.
+- Unserved load is measured in MW. Each difference is the alternative's terminal unserved load minus the reference's. Positive values favor the reference. `H` is the maximum weighted difference over common relay configurations. `eta` is the allowance in MW. Relay multipliers are dimensionless. Timings are elapsed seconds unless a field specifies CPU time, counts or percentages.
 - For the main test, all seven contingencies have equal weight. The two relay multipliers range from 0.84 to 1.30. Each applies to one group of odd- or even-indexed branches. The allowance is 50 MW.
 
 ## Operating states and bounds
@@ -44,7 +60,7 @@ In `setting_bounds.csv`, `quiet` assigns half of the total weight to continued o
 | [state_counts.csv](state_counts.csv) | Counts of operating states meeting a decision target. The `3of3` columns require success in all three repeats. |
 | [timing_bootstrap.csv](timing_bootstrap.csv) | State-level resampling intervals for gains in detection rate, in percentage points. |
 
-In the two equal-time trials, `original` and `replication` use the **same 48 confirmation comparisons**. The methods are `paired` for island bounds, `local` for adaptive sampling, `sobol` for scrambled Sobol sampling, `resolved` for resolved regions, `wait` for pair completion and `separate` for full-domain calculations with reference reuse. A blank or infinite time indicates an unobserved decision.
+In the two equal-time trials, `original` and `replication` use the **same 48 confirmation comparisons**. The methods are `paired` for island bounds, `local` for adaptive sampling, `sobol` for scrambled Sobol sampling, `resolved` for resolved regions, `wait` for pair completion and `separate` for full-domain calculations with reference reuse. A blank or infinite decision time means that the method did not report a decision within the observation period.
 
 For each confirmation pair at 50 MW, compute the median of `end - time` across repeats under `partial`. The reported median lead then uses the 31 above-allowance pairs.
 

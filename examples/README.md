@@ -1,18 +1,36 @@
-# Replaying the IEEE 57-bus comparison in Fig. 4b
+<h1 align="center">IEEE 57-bus cascade replay</h1>
 
-Line 3 is out of service. The alternative retains line 32 and the reference opens it. The model applies the same subsequent outage and the same two relay pickup multipliers to both network configurations. A positive loss difference means that retaining line 32 leaves more demand unserved.
+<p align="center">
+  <a href="../README.md"><strong>🏠&nbsp;Overview</strong></a> &emsp;
+  <a href="../docs/figures.md"><strong>📊&nbsp;11&nbsp;figures</strong></a> &emsp;
+  <a href="../data/README.md"><strong>🗂️&nbsp;Data&nbsp;guide</strong></a> &emsp;
+  <a href="../docs/reproduce.md"><strong>🔬&nbsp;Reproduce</strong></a>
+</p>
 
-From the repository root, run the example with Python 3 and NumPy.
+This example recomputes the seven teal points in [Fig. 4b](../docs/figures.md#fig-4-shared-protection-settings) at one supplied relay configuration. In state `8501`, line 3 is out of service. The alternative retains line 32. The reference opens it. Positive differences mean that retaining line 32 leaves more load unserved.
+
+## Run the replay
+
+From the repository root, run the [paired simulation](replay_ieee57.py) with Python 3 and NumPy. Omit `--trace` for the seven final differences and their mean.
 
 ```bash
-python -m pip install numpy
-python examples/replay_ieee57.py
-python examples/replay_ieee57.py --trace
+python3 -m pip install numpy
+python3 examples/replay_ieee57.py --trace
 ```
 
-The script solves 14 cascades, one pair for each of seven equally weighted contingencies. It checks bus power balance, verifies that every intermediate interval contains the terminal loss difference, and compares all seven differences and their mean with the archived results to within 0.000001 MW.
+The expected last line is
 
-For the subsequent outage of line 15, the difference is **268.4319 MW**. Across all seven cases, the mean is **48.568907 MW**. With `--trace`, each round shows the paired interval in MW and the lines that trip under the two actions. Line numbers start at 1. Outage 0 means no further initiating outage.
+```text
+Mean at the supplied setting = 48.568907 MW
+```
+
+## Read the trace
+
+Each of the seven equally weighted contingencies starts two simulations with the same relay settings. Each round reports the bounds on additional unserved load and the lines that trip under each action. Line numbers start at 1. Outage 0 means there is no further initiating outage.
+
+For the outage of line 15 the final difference is **268.4319 MW**. For line 17 it is **0 MW** at this setting. The [seven archived records](../data/ieee57-line3.csv) also give each contingency's individual maximum, which may occur elsewhere in the relay range.
+
+The script solves 14 cascades, checks nodal power balance and verifies that each intermediate interval contains the terminal loss difference. It compares the seven differences and their mean with the expected values in the input file to within 0.000001 MW.
 
 ## Input and scope
 
